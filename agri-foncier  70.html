@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agri-Foncier – Terres · Accompagnement · Formation</title>
+<style>
+:root{--g1:#14532d;--g2:#4ade80;--or:#f97316;--bg:#fff;--bg2:#f2f8f1;--tx:#1b2a1f;--mut:#566a5b;--bd:#d6e5d4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#4ade80;--g2:#22c55e;--bg:#0f1a12;--bg2:#16251a;--tx:#e7f2e8;--mut:#9db5a2;--bd:#2a4030;color-scheme:dark}}
+:root[data-theme="dark"]{--g1:#4ade80;--g2:#22c55e;--bg:#0f1a12;--bg2:#16251a;--tx:#e7f2e8;--mut:#9db5a2;--bd:#2a4030;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:14px;padding:10px 5%;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.35rem;color:var(--g1);text-decoration:none}.logo b{color:var(--or)}
+nav{display:flex;gap:16px;flex:1;flex-wrap:wrap}nav a{color:var(--tx);text-decoration:none;font-size:.92rem}nav a:hover{color:var(--or)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem;font-family:inherit}
+.b1{background:var(--or);color:#fff}.b2{background:#fff;color:#14532d}.b3{background:var(--g1);color:var(--bg)}
+.hero{background:linear-gradient(135deg,#14532d,#2f7d3a 60%,#4ade80);color:#fff;padding:70px 5% 60px}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 8px;line-height:1.1}.hero h1 b{color:#fdba74}
+.hero p{max-width:640px;font-size:1.1rem}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+section{padding:54px 5%}section.alt{background:var(--bg2)}
+h2{font-size:1.7rem;margin:0 0 6px;color:var(--g1)}.sub{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--or);color:#fff;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--g1)}.card p{margin:0 0 12px;color:var(--mut);font-size:.92rem}
+.tag{font-size:.7rem;background:#fde7d3;color:#9a3d05;border-radius:6px;padding:2px 7px;font-weight:700}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;width:100%}
+.filters input,.filters select{width:auto;flex:1;min-width:140px}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+dialog{border:0;border-radius:16px;max-width:480px;width:92%;padding:22px;background:var(--bg);color:var(--tx)}
+dialog::backdrop{background:#0008}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--bd);padding:8px;text-align:left;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media(max-width:760px){.two{grid-template-columns:1fr}}
+footer{background:#14532d;color:#e7f2e8;padding:30px 5%;text-align:center}footer a{color:#fdba74}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border-radius:50px;padding:13px 18px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px #0004;z-index:20}
+.msg{margin-top:10px;font-weight:600;color:var(--g1)}
+.fade{animation:f .6s both}@keyframes f{from{opacity:0;transform:translateY(10px)}}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="#top">🌱 Agri-<b>Foncier</b></a>
+<nav><a href="#services">Services</a><a href="#terrains">Terrains</a><a href="#formations">Formations</a><a href="#suivi">Suivi</a><a href="#contact">Contact</a><a href="#gestion">Gestion</a><a href="#admin">Admin</a></nav>
+<button class="btn b3" id="theme" aria-label="Thème">◐</button>
+</header>
+
+<div class="hero" id="top">
+<h1>Investir aujourd’hui,<br><b>récolter demain</b></h1>
+<p>Accompagner les investisseurs et les acteurs agricoles, de l’accès au foncier à la réussite de leurs projets.</p>
+<div class="row"><a class="btn b1" href="#services">Découvrir nos services</a><button class="btn b2" data-req="Accompagnement et suivi">Demander un accompagnement</button></div>
+</div>
+
+<section id="services"><h2>Nos 9 domaines d’activité</h2><p class="sub">Choisissez un service pour envoyer votre demande en ligne.</p><div class="grid" id="svc"></div></section>
+
+<section class="alt" id="terrains"><h2>Terrains agricoles</h2><p class="sub">Annonces de démonstration <span class="tag">DÉMO</span> – à remplacer par vos vraies annonces.</p>
+<div class="filters"><select id="fr"><option value="">Toutes régions</option></select><input id="fa" type="number" min="0" placeholder="Superficie min. (ha)"><input id="fp" type="number" min="0" placeholder="Prix max. (FCFA)"></div>
+<div class="grid" id="lands"></div></section>
+
+<section id="formations"><h2>Formation accélérée en agriculture</h2><p class="sub">Une semaine, à distance ou en présentiel.</p><div class="grid" id="forms"></div><div class="grid" id="forms2" style="margin-top:16px"></div></section>
+
+<section class="alt" id="suivi"><h2>Suivre ma demande</h2><p class="sub">Entrez le numéro de téléphone utilisé lors de votre demande.</p>
+<div class="filters"><input id="sp" placeholder="Ex : 75 742 59 66"><button class="btn b3" id="sb">Rechercher</button></div><div class="scroll" id="sr"></div></section>
+
+<section id="contact"><div class="two"><div><h2>Contactez-nous</h2><p class="sub">Téléphone : <a href="tel:+221757425966">+221 75 742 59 66</a><br>E-mail : <a href="mailto:gningada20@gmail.com">gningada20@gmail.com</a></p>
+<p><b>Notre mission</b><br>Ensemble, cultivons l’avenir !</p></div>
+<form id="cf" data-svc="Contact général"><label>Nom<input name="nom" required></label><label>Téléphone<input name="tel" required></label><label>E-mail<input name="email" type="email"></label><label>Message<textarea name="msg" rows="4" required></textarea></label><br><button class="btn b1">Envoyer</button><div class="msg" id="cm"></div></form></div></section>
+
+<section class="alt" id="gestion"><h2>Gestion des demandes</h2><p class="sub">Vue de gestion (prototype : données enregistrées dans ce navigateur uniquement, sans authentification).</p>
+<div class="filters"><button class="btn b3" id="csv">Exporter CSV</button></div><div class="scroll" id="adm"></div><textarea id="dc" rows="5" hidden readonly></textarea></section>
+
+<section id="admin"><h2>Administration : terrains et programmes</h2><p class="sub">⚠ Prototype : ce que vous ajoutez ici n’est enregistré que dans ce navigateur. Utilisez « Afficher les données à copier » puis envoyez-les-moi pour les publier définitivement pour tous les visiteurs.</p>
+<div class="two"><form id="lf"><h3>Ajouter un terrain à vendre</h3><label>Titre<input name="t" required></label><label>Région<input name="r" required></label><label>Superficie (ha)<input name="a" type="number" min="0" step="any" required></label><label>Prix (FCFA)<input name="p" type="number" min="0" required></label><label>Eau et accessibilité<input name="e"></label><br><button class="btn b1">Ajouter le terrain</button></form>
+<form id="pf"><h3>Ajouter un programme de formation</h3><label>Titre<input name="t" required></label><label>Durée<input name="d" required placeholder="Ex : 1 semaine"></label><label>Mode<select name="m"><option>À distance et en présentiel</option><option>À distance</option><option>En présentiel</option></select></label><label>Prix par personne (FCFA)<input name="p" type="number" min="0" required></label><label>Modules / description<textarea name="x" rows="3" required></textarea></label><br><button class="btn b1">Ajouter le programme</button></form></div>
+<h3>Éléments ajoutés</h3><div class="scroll" id="al"></div><div class="filters" style="margin-top:12px"><button class="btn b3" id="ex">Afficher les données à copier</button></div><textarea id="dx" rows="6" hidden readonly></textarea></section>
+<footer><b>AGRI-FONCIER</b> · Terres · Accompagnement · Formation<br>+221 75 742 59 66 · <a href="mailto:gningada20@gmail.com">gningada20@gmail.com</a><br>Ensemble, cultivons l’avenir !</footer>
+<a class="wa" href="https://wa.me/221757425966" target="_blank" rel="noopener">💬 WhatsApp</a>
+
+<dialog id="dlg"><form id="rf"><h2 id="rt">Demande</h2><label>Nom complet<input name="nom" required></label><label>Téléphone<input name="tel" required></label><label>E-mail<input name="email" type="email"></label><label>Détails<textarea name="msg" rows="4" required></textarea></label><br><button class="btn b1">Envoyer la demande</button> <button type="button" class="btn b3" id="cl">Fermer</button></form><div class="msg" id="rm"></div></dialog>
+
+<script>
+const S=[["Vente de terrains agricoles","Terrains à vocation agricole, terres adaptées à l’irrigation."],["Location de terres agricoles","Mise en location, identification de terres adaptées."],["Formation accélérée en agriculture","Formation d’une semaine, à distance et en présentiel. Modules : initiation aux techniques agricoles, formation des nouveaux investisseurs, gestion et rentabilité des exploitations. Coût : 100 000 FCFA par personne."],["Mise en relation et partenariats","Partenaires financiers, propriétaires et investisseurs."],["Études et analyses techniques","Études pédologiques, géophysiques, ressources hydriques."],["Exploitation et gestion de fermes","Mise en place et gestion de fermes, projets agricoles."],["Recrutement et placement","Techniciens, stagiaires, placement en fermes partenaires."],["Accompagnement et suivi","Assistance technique, suivi des cultures et des projets."],["Aménagement et irrigation","Goutte-à-goutte, aspersion et autres solutions adaptées."]];
+const L=[["Parcelle irrigable – Niayes","Thiès",5,12000000,"Eau : forage"],["Terrain – Vallée du fleuve","Saint-Louis",20,45000000,"Eau : fleuve"],["Terre de culture – Casamance","Ziguinchor",12,18000000,"Eau : pluviale"],["Parcelle maraîchère – Pikine","Dakar",2,9500000,"Eau : puits"]];
+const F=[["Formation accélérée en agriculture","<b>Durée :</b> 1 semaine<br><b>Mode :</b> à distance et en présentiel<br><b>Modules :</b><br>1. Initiation aux techniques agricoles<br>2. Formation des nouveaux investisseurs<br>3. Gestion et rentabilité des exploitations"]];
+const $=s=>document.querySelector(s),K="af_requests";
+const get=()=>{try{return JSON.parse(localStorage.getItem(K))||[]}catch(e){return[]}};
+const jget=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};const put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cur="";
+$("#svc").innerHTML=S.map((s,i)=>`<div class="card fade"><span class="n">${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><button class="btn b3" data-req="${s[0]}">Faire une demande</button></div>`).join("");
+$("#forms").innerHTML=F.map(f=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}<br><b>100 000 FCFA / personne</b></p><button class="btn b3" data-req="${f[0]}">S’inscrire</button></div>`).join("");
+const regs=[...new Set(L.map(l=>l[1]))];$("#fr").innerHTML+=regs.map(r=>`<option>${r}</option>`).join("");
+function lands(){const all=[...L,...jget("af_lands").map(l=>l.map(v=>typeof v==="string"?esc(v):v))];const r0=$("#fr").value;$("#fr").innerHTML='<option value="">Toutes régions</option>'+[...new Set(all.map(l=>l[1]))].map(g=>`<option${g===r0?" selected":""}>${g}</option>`).join("");const r=$("#fr").value,a=+$("#fa").value||0,p=+$("#fp").value||Infinity;
+const x=all.filter(l=>(!r||l[1]===r)&&l[2]>=a&&l[3]<=p);
+$("#lands").innerHTML=x.length?x.map(l=>`<div class="card"><span class="tag">DÉMO</span><h3>${l[0]}</h3><p>${l[1]} · ${l[2]} ha · ${l[3].toLocaleString("fr-FR")} FCFA<br>${l[4]}</p><button class="btn b3" data-req="Visite / achat : ${l[0]}">Demander une visite</button></div>`).join(""):"<p>Aucun terrain ne correspond.</p>"}
+["#fr","#fa","#fp"].forEach(i=>$(i).addEventListener("input",lands));lands();
+function open_(t){cur=t;$("#rm").innerHTML="";$("#rt").textContent=t;$("#dlg").showModal()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-req]");if(b)open_(b.dataset.req)});
+$("#cl").onclick=()=>$("#dlg").close();
+function save(f,svc){const d=Object.fromEntries(new FormData(f));const a=get();
+const id="AF-"+String(a.length+1).padStart(4,"0");a.push({id,date:new Date().toLocaleDateString("fr-FR"),svc,...d,st:"Reçue"});put(a);admin();return {id,d,svc}}
+let wl="";function notif(r){const t=`Demande ${r.id} – ${r.svc}\nNom : ${r.d.nom}\nTél : ${r.d.tel}\nE-mail : ${r.d.email||"-"}\n${r.d.msg}${/^Formation/.test(r.svc)?"\nCoût : 100 000 FCFA / personne":""}`;const q=encodeURIComponent(t);wl="https://wa.me/221757425966?text="+q;
+return `✅ Demande <b>${r.id}</b> enregistrée.<br>Pour que l’équipe la reçoive, envoyez-la maintenant :<br><a class="btn b1" style="margin:8px 6px 0 0" target="_blank" rel="noopener" href="https://wa.me/221757425966?text=${q}">Envoyer par WhatsApp</a><a class="btn b3" style="margin-top:8px" href="mailto:gningada20@gmail.com?subject=${encodeURIComponent("Demande "+r.id+" – "+r.svc)}&body=${q}">Envoyer par e-mail</a>`}
+$("#rf").onsubmit=e=>{e.preventDefault();const r=save(e.target,cur);e.target.reset();$("#rm").innerHTML=notif(r);if(/^Formation/.test(cur)){$("#rm").insertAdjacentHTML("afterbegin","<p>Redirection vers WhatsApp pour finaliser votre inscription…</p>");window.open(wl,"_blank","noopener")}};
+$("#cf").onsubmit=e=>{e.preventDefault();const r=save(e.target,"Contact général");e.target.reset();$("#cm").innerHTML=notif(r)};
+const dg=t=>t.replace(/\D/g,"");
+$("#sb").onclick=()=>{const q=dg($("#sp").value);const r=q?get().filter(x=>dg(x.tel).endsWith(q.slice(-8))):[];
+$("#sr").innerHTML=r.length?`<table><tr><th>Réf.</th><th>Date</th><th>Service</th><th>Statut</th></tr>${r.map(x=>`<tr><td>${x.id}</td><td>${x.date}</td><td>${esc(x.svc)}</td><td><b>${x.st}</b></td></tr>`).join("")}</table>`:"<p>Aucune demande trouvée.</p>"};
+const ST=["Reçue","En cours","Traitée","Clôturée"];
+function admin(){const a=get();$("#adm").innerHTML=a.length?`<table><tr><th>Réf.</th><th>Date</th><th>Service</th><th>Client</th><th>Tél.</th><th>Message</th><th>Statut</th><th></th></tr>${a.map((x,i)=>`<tr><td>${x.id}</td><td>${x.date}</td><td>${esc(x.svc)}</td><td>${esc(x.nom)}</td><td>${esc(x.tel)}</td><td>${esc((x.msg||"").slice(0,40))}</td><td><select data-i="${i}">${ST.map(s=>`<option${s===x.st?" selected":""}>${s}</option>`).join("")}</select></td><td><button class="btn b3" data-d="${i}">✕</button></td></tr>`).join("")}</table>`:"<p>Aucune demande pour le moment.</p>"}
+$("#adm").addEventListener("change",e=>{if(e.target.dataset.i){const a=get();a[e.target.dataset.i].st=e.target.value;put(a)}});
+$("#adm").addEventListener("click",e=>{const i=e.target.dataset.d;if(i!==undefined){const a=get();a.splice(i,1);put(a);admin()}});
+$("#csv").onclick=()=>{const a=get();if(!a.length)return;const k=Object.keys(a[0]);const c=[k.join(";"),...a.map(x=>k.map(h=>'"'+String(x[h]||"").replace(/"/g,'""')+'"').join(";"))].join("\n");
+$("#dc").value=c;$("#dc").hidden=false;$("#dc").select()};
+const jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const fmt=n=>Number(n).toLocaleString("fr-FR");
+function progs(){$("#forms2").innerHTML=jget("af_progs").map(x=>`<div class="card"><h3>${esc(x.t)}</h3><p><b>Durée :</b> ${esc(x.d)}<br><b>Mode :</b> ${esc(x.m)}<br>${esc(x.x).replace(/\n/g,"<br>")}<br><b>${fmt(x.p)} FCFA / personne</b></p><button class="btn b3" data-req="Formation : ${esc(x.t)}">S’inscrire</button></div>`).join("")}
+function alist(){const l=jget("af_lands"),p=jget("af_progs");$("#al").innerHTML=(l.length||p.length)?`<table><tr><th>Type</th><th>Titre</th><th>Détails</th><th></th></tr>${l.map((x,i)=>`<tr><td>Terrain</td><td>${esc(x[0])}</td><td>${esc(x[1])} · ${x[2]} ha · ${fmt(x[3])} FCFA</td><td><button class="btn b3" data-xl="${i}">✕</button></td></tr>`).join("")}${p.map((x,i)=>`<tr><td>Programme</td><td>${esc(x.t)}</td><td>${esc(x.d)} · ${fmt(x.p)} FCFA</td><td><button class="btn b3" data-xp="${i}">✕</button></td></tr>`).join("")}</table>`:"<p>Rien d’ajouté pour le moment.</p>"}
+$("#lf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),a=jget("af_lands");a.push([f.get("t"),f.get("r"),+f.get("a"),+f.get("p"),f.get("e")||"—"]);jset("af_lands",a);e.target.reset();lands();alist()};
+$("#pf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),a=jget("af_progs");a.push({t:f.get("t"),d:f.get("d"),m:f.get("m"),p:+f.get("p"),x:f.get("x")});jset("af_progs",a);e.target.reset();progs();alist()};
+$("#al").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.xl!==undefined?"af_lands":"af_progs",i=b.dataset.xl??b.dataset.xp,a=jget(k);a.splice(i,1);jset(k,a);lands();progs();alist()});
+$("#ex").onclick=()=>{$("#dx").value=JSON.stringify({terrains:jget("af_lands"),programmes:jget("af_progs")},null,1);$("#dx").hidden=false;$("#dx").select()};
+progs();alist();
+$("#theme").onclick=()=>{const d=document.documentElement,dark=getComputedStyle(d).colorScheme==="dark";d.dataset.theme=dark?"light":"dark"};
+admin();
+</script>
+</body>
+</html>
